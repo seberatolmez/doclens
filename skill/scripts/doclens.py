@@ -125,6 +125,9 @@ def main(argv=None):
         return 2
     try:
         md_path, cached = convert(src, args.out)
+    except ImportError as e:
+        print(f"doclens: needs the markitdown package: pip install \"markitdown[docx,xlsx,pptx,pdf]\" ({e})", file=sys.stderr)
+        return 1
     except Exception as e:
         print(f"doclens: could not convert {src.name}: {type(e).__name__}: {e}", file=sys.stderr)
         return 1

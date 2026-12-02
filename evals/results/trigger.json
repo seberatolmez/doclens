@@ -1,0 +1,344 @@
+[
+  {
+    "doc": "spec.docx",
+    "id": "spec.docx#0",
+    "tag": "text",
+    "question": "What is the maximum upload size for receipts?",
+    "answer": "25 MB",
+    "reply": "25 MB",
+    "tools": [
+      "glob",
+      "skill",
+      "shell"
+    ],
+    "tokens": 44068,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 28
+  },
+  {
+    "doc": "spec.docx",
+    "id": "spec.docx#1",
+    "tag": "table",
+    "question": "Who owns the Refunds component?",
+    "answer": "Kerem Yilmaz",
+    "reply": "Kerem Yilmaz",
+    "tools": [
+      "shell",
+      "skill",
+      "shell",
+      "shell",
+      "shell",
+      "shell",
+      "shell"
+    ],
+    "tokens": 45469,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 20
+  },
+  {
+    "doc": "spec.docx",
+    "id": "spec.docx#2",
+    "tag": "table",
+    "question": "What is the deadline for the Ledger component?",
+    "answer": "2026-05-19",
+    "reply": "2026-05-19",
+    "tools": [
+      "skill",
+      "shell"
+    ],
+    "tokens": 32545,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 17
+  },
+  {
+    "doc": "spec.docx",
+    "id": "spec.docx#3",
+    "tag": "image",
+    "question": "According to the revenue chart, what was Q3 revenue (in millions)?",
+    "answer": "4.7",
+    "reply": "4.7M",
+    "tools": [
+      "skill",
+      "shell",
+      "shell",
+      "shell",
+      "shell",
+      "read"
+    ],
+    "tokens": 81653,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 40
+  },
+  {
+    "doc": "requirements.docx",
+    "id": "requirements.docx#0",
+    "tag": "structure",
+    "question": "How many requirements are listed under Accessibility? Answer with a number.",
+    "answer": "4",
+    "reply": "4",
+    "tools": [
+      "shell",
+      "skill",
+      "shell"
+    ],
+    "tokens": 43423,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\88311f5e75f8\\requirements.docx.md"
+    ],
+    "correct": true,
+    "seconds": 20
+  },
+  {
+    "doc": "requirements.docx",
+    "id": "requirements.docx#1",
+    "tag": "text",
+    "question": "After how many minutes does a session expire?",
+    "answer": "15",
+    "reply": "15",
+    "tools": [
+      "glob",
+      "skill",
+      "execute",
+      "shell"
+    ],
+    "tokens": 55480,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\88311f5e75f8\\requirements.docx.md"
+    ],
+    "correct": true,
+    "seconds": 24
+  },
+  {
+    "doc": "requirements.docx",
+    "id": "requirements.docx#2",
+    "tag": "structure",
+    "question": "Which section contains 'Queue writes until online'?",
+    "answer": "Offline",
+    "reply": "Offline",
+    "tools": [
+      "skill",
+      "shell",
+      "shell",
+      "shell"
+    ],
+    "tokens": 33203,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 24
+  },
+  {
+    "doc": "sales.xlsx",
+    "id": "sales.xlsx#0",
+    "tag": "table",
+    "question": "In the 2025 sheet, what were West region Q3 sales?",
+    "answer": "101",
+    "reply": "101",
+    "tools": [
+      "read",
+      "skill",
+      "shell"
+    ],
+    "tokens": 43858,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md"
+    ],
+    "correct": true,
+    "seconds": 21
+  },
+  {
+    "doc": "sales.xlsx",
+    "id": "sales.xlsx#1",
+    "tag": "table",
+    "question": "In the 2026 sheet, what were South region Q4 sales?",
+    "answer": "99",
+    "reply": "99",
+    "tools": [
+      "shell",
+      "skill",
+      "shell"
+    ],
+    "tokens": 43964,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md"
+    ],
+    "correct": true,
+    "seconds": 25
+  },
+  {
+    "doc": "sales.xlsx",
+    "id": "sales.xlsx#2",
+    "tag": "structure",
+    "question": "Which region had the highest Q1 sales in 2026?",
+    "answer": "North",
+    "reply": "North",
+    "tools": [
+      "shell",
+      "shell"
+    ],
+    "tokens": 31735,
+    "cost": 0.0,
+    "error": null,
+    "converted": false,
+    "paths": [],
+    "correct": true,
+    "seconds": 15
+  },
+  {
+    "doc": "inventory.xlsx",
+    "id": "inventory.xlsx#0",
+    "tag": "table",
+    "question": "What is the quantity of SKU-1023?",
+    "answer": "351",
+    "reply": "351",
+    "tools": [
+      "shell",
+      "shell"
+    ],
+    "tokens": 32589,
+    "cost": 0.0,
+    "error": null,
+    "converted": false,
+    "paths": [],
+    "correct": true,
+    "seconds": 15
+  },
+  {
+    "doc": "inventory.xlsx",
+    "id": "inventory.xlsx#1",
+    "tag": "table",
+    "question": "Which warehouse stores SKU-1031?",
+    "answer": "ANK",
+    "reply": "ANK",
+    "tools": [
+      "skill",
+      "shell"
+    ],
+    "tokens": 33426,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md"
+    ],
+    "correct": true,
+    "seconds": 19
+  },
+  {
+    "doc": "deck.pptx",
+    "id": "deck.pptx#0",
+    "tag": "text",
+    "question": "What is the title of the first slide?",
+    "answer": "Project Atlas Kickoff",
+    "reply": "Project Atlas Kickoff",
+    "tools": [
+      "read",
+      "skill",
+      "shell"
+    ],
+    "tokens": 43643,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md"
+    ],
+    "correct": true,
+    "seconds": 22
+  },
+  {
+    "doc": "deck.pptx",
+    "id": "deck.pptx#1",
+    "tag": "notes",
+    "question": "According to the speaker notes, what is the GA launch date?",
+    "answer": "2026-06-09",
+    "reply": "2026-06-09\n\nSkipped: didn't check the other files (docx/xlsx) or read the deck slides themselves \u2014 the answer came straight from the speaker notes.",
+    "tools": [
+      "shell",
+      "shell",
+      "shell",
+      "shell",
+      "shell"
+    ],
+    "tokens": 66472,
+    "cost": 0.0,
+    "error": null,
+    "converted": false,
+    "paths": [],
+    "correct": true,
+    "seconds": 23
+  },
+  {
+    "doc": "deck.pptx",
+    "id": "deck.pptx#2",
+    "tag": "image",
+    "question": "Who leads the Platform team?",
+    "answer": "Deniz Arslan",
+    "reply": "Deniz Arslan",
+    "tools": [
+      "shell",
+      "skill",
+      "shell",
+      "shell",
+      "read"
+    ],
+    "tokens": 56671,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md"
+    ],
+    "correct": true,
+    "seconds": 25
+  }
+]

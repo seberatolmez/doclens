@@ -2,5 +2,6 @@
 __pycache__/
 .doclens/
 evals/data/
+evals/results/trigger_runs/
 .env*
 .idea/
