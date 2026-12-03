@@ -1,0 +1,385 @@
+[
+  {
+    "doc": "spec.docx",
+    "id": "spec.docx#0",
+    "tag": "text",
+    "question": "What is the maximum upload size for receipts?",
+    "answer": "25 MB",
+    "reply": "25 MB",
+    "tools": [
+      "grep",
+      "read"
+    ],
+    "tokens": 32007,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 13
+  },
+  {
+    "doc": "spec.docx",
+    "id": "spec.docx#1",
+    "tag": "table",
+    "question": "Who owns the Refunds component?",
+    "answer": "Kerem Yilmaz",
+    "reply": "Kerem Yilmaz",
+    "tools": [
+      "grep",
+      "grep",
+      "shell",
+      "read"
+    ],
+    "tokens": 54658,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 19
+  },
+  {
+    "doc": "spec.docx",
+    "id": "spec.docx#2",
+    "tag": "table",
+    "question": "What is the deadline for the Ledger component?",
+    "answer": "2026-05-19",
+    "reply": "2026-05-19",
+    "tools": [
+      "grep",
+      "shell",
+      "shell"
+    ],
+    "tokens": 45592,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 16
+  },
+  {
+    "doc": "spec.docx",
+    "id": "spec.docx#3",
+    "tag": "image",
+    "question": "According to the revenue chart, what was Q3 revenue (in millions)?",
+    "answer": "4.7",
+    "reply": "4.7",
+    "tools": [
+      "grep",
+      "read",
+      "grep",
+      "shell",
+      "read",
+      "read"
+    ],
+    "tokens": 78956,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 23
+  },
+  {
+    "doc": "requirements.docx",
+    "id": "requirements.docx#0",
+    "tag": "structure",
+    "question": "How many requirements are listed under Accessibility? Answer with a number.",
+    "answer": "4",
+    "reply": "4",
+    "tools": [
+      "read"
+    ],
+    "tokens": 21167,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 13
+  },
+  {
+    "doc": "requirements.docx",
+    "id": "requirements.docx#1",
+    "tag": "text",
+    "question": "After how many minutes does a session expire?",
+    "answer": "15",
+    "reply": "15 minutes",
+    "tools": [
+      "grep",
+      "read"
+    ],
+    "tokens": 31903,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 17
+  },
+  {
+    "doc": "requirements.docx",
+    "id": "requirements.docx#2",
+    "tag": "structure",
+    "question": "Which section contains 'Queue writes until online'?",
+    "answer": "Offline",
+    "reply": "Offline",
+    "tools": [
+      "grep",
+      "grep",
+      "grep",
+      "glob",
+      "shell",
+      "read",
+      "read"
+    ],
+    "tokens": 78946,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 28
+  },
+  {
+    "doc": "sales.xlsx",
+    "id": "sales.xlsx#0",
+    "tag": "table",
+    "question": "In the 2025 sheet, what were West region Q3 sales?",
+    "answer": "101",
+    "reply": "101",
+    "tools": [
+      "read"
+    ],
+    "tokens": 21244,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 13
+  },
+  {
+    "doc": "sales.xlsx",
+    "id": "sales.xlsx#1",
+    "tag": "table",
+    "question": "In the 2026 sheet, what were South region Q4 sales?",
+    "answer": "99",
+    "reply": "99",
+    "tools": [
+      "grep",
+      "read"
+    ],
+    "tokens": 32190,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 15
+  },
+  {
+    "doc": "sales.xlsx",
+    "id": "sales.xlsx#2",
+    "tag": "structure",
+    "question": "Which region had the highest Q1 sales in 2026?",
+    "answer": "North",
+    "reply": "North",
+    "tools": [
+      "read"
+    ],
+    "tokens": 21250,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 14
+  },
+  {
+    "doc": "inventory.xlsx",
+    "id": "inventory.xlsx#0",
+    "tag": "table",
+    "question": "What is the quantity of SKU-1023?",
+    "answer": "351",
+    "reply": "351",
+    "tools": [
+      "read"
+    ],
+    "tokens": 22096,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 14
+  },
+  {
+    "doc": "inventory.xlsx",
+    "id": "inventory.xlsx#1",
+    "tag": "table",
+    "question": "Which warehouse stores SKU-1031?",
+    "answer": "ANK",
+    "reply": "ANK",
+    "tools": [
+      "grep",
+      "read"
+    ],
+    "tokens": 32871,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 15
+  },
+  {
+    "doc": "deck.pptx",
+    "id": "deck.pptx#0",
+    "tag": "text",
+    "question": "What is the title of the first slide?",
+    "answer": "Project Atlas Kickoff",
+    "reply": "Project Atlas Kickoff",
+    "tools": [
+      "read"
+    ],
+    "tokens": 21186,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 14
+  },
+  {
+    "doc": "deck.pptx",
+    "id": "deck.pptx#1",
+    "tag": "notes",
+    "question": "According to the speaker notes, what is the GA launch date?",
+    "answer": "2026-06-09",
+    "reply": "2026-06-09",
+    "tools": [
+      "grep"
+    ],
+    "tokens": 21108,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 15
+  },
+  {
+    "doc": "deck.pptx",
+    "id": "deck.pptx#2",
+    "tag": "image",
+    "question": "Who leads the Platform team?",
+    "answer": "Deniz Arslan",
+    "reply": "Deniz Arslan",
+    "tools": [
+      "grep",
+      "read",
+      "read",
+      "read"
+    ],
+    "tokens": 43714,
+    "cost": 0.0,
+    "error": null,
+    "converted": true,
+    "paths": [
+      ".doclens\\0940cfedce02\\inventory.xlsx.md",
+      ".doclens\\0a3aabbc1e33\\deck.pptx.md",
+      ".doclens\\88311f5e75f8\\requirements.docx.md",
+      ".doclens\\9f1c68d2373c\\sales.xlsx.md",
+      ".doclens\\bef26fd9228e\\spec.docx.md"
+    ],
+    "correct": true,
+    "seconds": 17
+  }
+]
