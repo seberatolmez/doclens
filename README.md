@@ -2,7 +2,7 @@
 
 **Coding agents can't read your `.docx`. doclens lets them, in Claude Code, Codex and OpenCode.**
 
-> Status: early. M0 (eval set + smoke eval). The skill itself lands after the smoke numbers say it's worth it.
+> Status: eval-driven. Core script, skill and the OpenCode nudge plugin are in; Claude Code and Codex adapters wait for trigger measurements on machines that have them.
 
 ## The problem
 
@@ -35,6 +35,18 @@ python skill/scripts/doclens.py spec.docx
 
 Checks: `python tests/check_doclens.py`
 
+## Install (OpenCode)
+
+```sh
+mkdir -p .opencode/skills .opencode/plugins
+cp -r skill .opencode/skills/doclens
+cp adapters/opencode/doclens.js .opencode/plugins/doclens.js
+```
+
+Requires `python` on PATH with `pip install "markitdown[docx,xlsx,pptx,pdf]"`. At every prompt the plugin converts the
+office documents in the project folder and points the agent at their Markdown, so the model never has to choose to
+convert; on any failure the prompt goes through unchanged and the skill above is the fallback.
+
 ## Evals first
 
 We only ship what the numbers justify. The eval set is synthetic with exact answers, including facts that exist
@@ -58,6 +70,17 @@ Results go to `evals/results/`.
 - Text conversion alone is only a small win over what an agent improvises. Speaker notes and sheet names are where naive extraction loses.
 - **Facts inside images: 0/2 for every text-only variant, 2/2 once images are attached.** That's the gap doclens targets.
 - 15 questions is a small sample: the naive score moved by one point between identical runs. M5 uses a larger set.
+
+### Trigger eval (15 questions, OpenCode headless, same model both variants)
+
+| variant | converted | correct | avg tool calls |
+|---|---|---|---|
+| skill only | 12/15 (80%) | 15/15 | 3.4 |
+| skill + nudge plugin | 15/15 | 15/15 | 2.5 |
+
+With the hook the conversion happens at prompt time, so the rate measures that the plugin is installed, not model
+choice. The behavioral wins: no unzip improvisation in any run, fewer turns, and the three skill-only misses now read
+real Markdown (images, notes and scanned warnings intact).
 
 ## License
 

@@ -6,8 +6,8 @@ output can only exist if the agent produced it.
 
 Usage:
   set OPENROUTER_API_KEY=...        (opencode provider auth; key kept in env for parity with M1)
-  python evals/trigger_eval.py --model opencode-go/deepseek-v4.1-flash
-Writes evals/results/trigger.json and evals/results/trigger.md.
+  python evals/trigger_eval.py --model opencode-go/deepseek-v4.1-flash [--hook]
+Writes evals/results/trigger.json (skill only) or trigger_hook.json (skill + M4 plugin).
 """
 
 import argparse
@@ -26,12 +26,16 @@ from smoke_eval import matches  # noqa: E402
 RUN_TIMEOUT = 300  # s per headless run
 
 
-def install_skill(scratch):
+def install_skill(scratch, hook=False):
     """Project-scope copy of the skill: SKILL.md + the script only."""
     dst = scratch / ".opencode" / "skills" / "doclens"
     (dst / "scripts").mkdir(parents=True)
     shutil.copy2(ROOT.parent / "skill" / "SKILL.md", dst / "SKILL.md")
     shutil.copy2(ROOT.parent / "skill" / "scripts" / "doclens.py", dst / "scripts" / "doclens.py")
+    if hook:  # the M4 nudge plugin, which runs the skill's script at prompt time
+        plug = scratch / ".opencode" / "plugins"
+        plug.mkdir(parents=True)
+        shutil.copy2(ROOT.parent / "adapters" / "opencode" / "doclens.js", plug / "doclens.js")
 
 
 def run_agent(scratch, model, question):
@@ -75,6 +79,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="opencode-go/deepseek-v4.1-flash")
     p.add_argument("--data", default=str(ROOT / "data"))
+    p.add_argument("--hook", action="store_true", help="install the M4 doclens plugin beside the skill")
     p.add_argument("--limit", type=int, help="first N questions only (probe runs)")
     args = p.parse_args()
 
@@ -92,7 +97,7 @@ def main():
         scratch.mkdir(parents=True)
         for d in docs:
             shutil.copy2(d, scratch / d.name)
-        install_skill(scratch)
+        install_skill(scratch, args.hook)
 
         t0 = time.time()
         res = run_agent(scratch, args.model, a["question"])
@@ -105,13 +110,14 @@ def main():
               f"tools={len(r['tools']):2} {r['seconds']:4}s {r['reply'][:50]!r}")
 
     out = ROOT / "results"
-    (out / "trigger.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
-    (out / "trigger.md").write_text(report(rows, args.model), encoding="utf-8")
+    name = "trigger_hook" if args.hook else "trigger"
+    (out / f"{name}.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    (out / f"{name}.md").write_text(report(rows, args.model, args.hook), encoding="utf-8")
     print()
-    print(report(rows, args.model))
+    print(report(rows, args.model, args.hook))
 
 
-def report(rows, model):
+def report(rows, model, hook=False):
     ok = [r for r in rows if not r["error"]]
     n = len(rows)
     conv = sum(r["converted"] for r in rows)
@@ -119,11 +125,12 @@ def report(rows, model):
     tools = sorted({t for r in rows for t in r["tools"]})
     skill_loads = sum("skill" in r["tools"] for r in rows)
     lines = [
-        f"# Trigger eval (M3) - {model} - skill only, no hook",
+        f"# Trigger eval (M4) - {model} - " + ("skill + hook" if hook else "skill only, no hook"),
         "",
         f"Runs: {n} | converted: {conv}/{n} ({conv / n:.0%}) | correct: {acc}/{len(ok)} | "
         f"runs that loaded the skill: {skill_loads}/{n}",
-        f"Decision rule (plan 6.4): conversion rate < 90% -> build the OpenCode nudge hook in M4.",
+        "Exit criterion (plan 7/M4): conversion rate >= 90% with the hook." if hook else
+        "Decision rule (plan 6.4): conversion rate < 90% -> build the OpenCode nudge hook in M4.",
         "",
         "| question | converted | correct | tool calls | tools used | s |",
         "|---|---|---|---|---|---|",
