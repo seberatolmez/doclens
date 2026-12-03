@@ -21,7 +21,7 @@ function convert(dir, src) {
       cwd: dir, timeout: TIMEOUT_MS, maxBuffer: 4 * 1024 * 1024, windowsHide: true,
       env: { ...process.env, PYTHONIOENCODING: "utf-8", PYTHONDONTWRITEBYTECODE: "1" },
     }, (error, stdout) => {
-      const md = !error && String(stdout || "").match(/ -> (.+?) \(/)?.[1]
+      const md = !error && String(stdout || "").match(/ -> (.+) \(/)?.[1] // greedy: a project path like "docs (v2)" contains " (" too
       resolve(md || null)
     })
   })
@@ -33,7 +33,10 @@ async function converted(dir, src) {
   try {
     const s = await stat(src)
     const key = `${dir}|${src}|${s.mtimeMs}|${s.size}`
-    if (!done.has(key)) done.set(key, await convert(dir, src))
+    if (!done.has(key)) {
+      const md = await convert(dir, src)
+      if (md) done.set(key, md) // failures stay unmemoized: markitdown may be installed between prompts
+    }
     return done.get(key)
   } catch { return null }
 }
