@@ -4,8 +4,9 @@ Checks answers.json against the requirements of the M5 dataset:
 - >= 40 distinct docs, >= 120 questions, unique ids
 - every doc file exists, every tag is known
 - >= 12 image questions, >= 6 notes questions
-- for text/table/structure/notes: the answer appears in the markitdown conversion
+- for text/table/structure/notes: the answer appears in the markitdown conversion (whole-token match)
 - for image: the answer does NOT appear there (otherwise it is not image-only)
+- no answer is given away by its own question
 
 Usage: python evals/gen/check_dataset.py [data_dir]   (default: evals/data)
 Exits non-zero and prints every violation.
@@ -16,6 +17,9 @@ import sys
 from pathlib import Path
 
 from markitdown import MarkItDown
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from smoke_eval import matches  # noqa: E402  - same whole-token scoring the evals use, so "4" is not found in "14"
 
 TAGS = {"text", "table", "image", "structure", "notes"}
 MIN_DOCS, MIN_QUESTIONS, MIN_IMAGE, MIN_NOTES = 40, 120, 12, 6
@@ -65,10 +69,13 @@ def main():
         if text is None:
             continue
         if a["tag"] in TEXT_TAGS:
-            if a["answer"] not in text:
+            # counting questions have derived answers that are not literally in the text
+            if "answer with a number" not in a["question"].lower() and not matches(a["answer"], text):
                 problems.append(f"{a['id']}: answer {a['answer']!r} not found in markitdown text")
-        elif a["tag"] == "image" and a["answer"] in text:
+        elif a["tag"] == "image" and matches(a["answer"], text):
             problems.append(f"{a['id']}: image answer {a['answer']!r} also appears in markitdown text")
+        if matches(a["answer"], a["question"]):
+            problems.append(f"{a['id']}: answer {a['answer']!r} is given away by the question")
 
     for p in problems:
         print(f"VIOLATION: {p}")

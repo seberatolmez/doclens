@@ -473,7 +473,7 @@ def vendor_docx(path):
     return [
         ("image", "According to the evaluation weights chart, what percentage is assigned to Compliance?", "18"),
         ("text", "When is the final vendor decision due?", "2026-03-30"),
-        ("text", "Name one of the finalist companies.", "Halcyon Cloud"),
+        ("text", "Which finalist company is not Nordic Storage AB?", "Halcyon Cloud"),
     ]
 
 
@@ -492,7 +492,7 @@ def training_docx(path):
     doc.add_paragraph("Escalation contacts", style="List Bullet")
     doc.save(path)
     return [
-        ("structure", "Which module covers 'Macros and templates'?", "Module 1: Tickets"),
+        ("structure", "Which module covers 'Macros and templates'?", "Tickets"),
         ("text", "Within how many hours must Severity 2 tickets be answered?", "4"),
         ("structure", "How many escalation triggers are listed under 'When to escalate'? Answer with a number.", "2"),
     ]
@@ -569,7 +569,7 @@ def survey_docx(path):
     return [
         ("image", "According to the pipeline diagram, what is the capacity of the Charge stage?", "90"),
         ("table", "Who owns the Ship stage?", "Lena Vogt"),
-        ("structure", "Which section lists the stage owners?", "Stage owners"),
+        ("structure", "Which section contains the names Mira Holt and Lena Vogt?", "Stage owners"),
     ]
 
 
@@ -594,7 +594,7 @@ def expenses_xlsx(path):
     return [
         ("table", "In the Travel sheet, what was Omar Haddad's expense?", "480"),
         ("table", "What is the total for the Meals category on the Total sheet?", "288"),
-        ("structure", "On which sheet is Lucy Chen's meal expense listed?", "Meals"),
+        ("structure", "On which sheet does the amount 74 appear?", "Meals"),
     ]
 
 
@@ -655,7 +655,7 @@ def pricing_xlsx(path):
     return [
         ("table", "What is the unit price of the steel bottle (USD)?", "18.9"),
         ("table", "What is the bulk discount for the cotton tee?", "8%"),
-        ("structure", "On which sheet are unit prices listed?", "Prices"),
+        ("structure", "On which sheet is the product 'Cotton tee' listed?", "Prices"),
     ]
 
 
@@ -723,7 +723,7 @@ def tickets_xlsx(path):
     return [
         ("table", "How many S2 tickets were opened in May?", "31"),
         ("table", "How many S3 tickets were opened in April?", "118"),
-        ("structure", "On which sheet is the count of S1 tickets for May?", "May"),
+        ("table", "How many S1 tickets were opened in May?", "5"),
     ]
 
 
