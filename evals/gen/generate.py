@@ -3,7 +3,7 @@
 Usage: python evals/gen/generate.py [out_dir]   (default: evals/data)
 Writes the documents plus answers.json: [{doc, id, tag, question, answer}].
 Tags: text | table | image | structure | notes. "image" answers exist only inside a picture.
-The first 5 documents (M1 set) are kept exactly as they were; questions and ids must
+The first 5 documents (the smoke eval set) are kept exactly as they were; questions and ids must
 stay stable so earlier eval results remain comparable.
 """
 

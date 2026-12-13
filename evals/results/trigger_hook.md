@@ -1,7 +1,7 @@
-# Trigger eval (M4) - opencode-go/deepseek-v4.1-flash - skill + hook
+# Trigger eval - opencode-go/deepseek-v4.1-flash - skill + hook
 
 Runs: 15 | converted: 15/15 (100%) | correct: 15/15 | runs that loaded the skill: 0/15
-Exit criterion (plan 7/M4): conversion rate >= 90% with the hook.
+Target: conversion rate >= 90% with the hook.
 
 | question | converted | correct | tool calls | tools used | s |
 |---|---|---|---|---|---|

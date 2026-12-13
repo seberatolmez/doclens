@@ -1,6 +1,6 @@
 """Validate the generated eval set (run after generate.py).
 
-Checks answers.json against the requirements of the M5 dataset:
+Checks answers.json against the requirements of the eval set:
 - >= 40 distinct docs, >= 120 questions, unique ids
 - every doc file exists, every tag is known
 - >= 12 image questions, >= 6 notes questions
