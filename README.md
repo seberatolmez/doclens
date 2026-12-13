@@ -60,7 +60,7 @@ OPENROUTER_API_KEY=... python evals/smoke_eval.py --models <model-a> <model-b>
 
 Results go to `evals/results/`.
 
-### Smoke results (M1: 5 docs, 15 questions)
+### Smoke results (5 docs, 15 questions)
 
 | model | naive unzip+strip | markitdown | markitdown + images |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Results go to `evals/results/`.
 
 - Text conversion alone is only a small win over what an agent improvises. Speaker notes and sheet names are where naive extraction loses.
 - **Facts inside images: 0/2 for every text-only variant, 2/2 once images are attached.** That's the gap doclens targets.
-- 15 questions is a small sample: the naive score moved by one point between identical runs. M5 uses a larger set.
+- 15 questions is a small sample: the naive score moved by one point between identical runs. The comparison below uses a larger set.
 
 ### Trigger eval (15 questions, OpenCode headless, same model both variants)
 
@@ -81,6 +81,36 @@ Results go to `evals/results/`.
 With the hook the conversion happens at prompt time, so the rate measures that the plugin is installed, not model
 choice. The behavioral wins: no unzip improvisation in any run, fewer turns, and the three skill-only misses now read
 real Markdown (images, notes and scanned warnings intact).
+
+### The same agent with and without doclens (40 docs, 120 questions, 3 repeats)
+
+OpenCode 2.5.1 headless, open-weight models on OpenCode Go, one fresh folder per run holding only the question's
+document. `none` = no doclens installed, `hook` = skill + nudge plugin. 1,440 runs, 0 errors.
+
+| model | variant | correct | avg tool calls | tool calls on image questions | avg tokens | avg seconds |
+|---|---|---|---|---|---|---|
+| deepseek-v4.1-flash | none | 360/360 | 2.94 | 5.5 | 55.7k | 19.9 |
+| deepseek-v4.1-flash | hook | 360/360 | **1.37** | **2.3** | **33.6k** | 22.7 |
+| glm-5.3-flash | none | 358/360 | 2.98 | 5.7 | 56.6k | 17.7 |
+| glm-5.3-flash | hook | 359/360 | **1.55** | **3.1** | **34.9k** | 21.0 |
+
+What this says, and what it does not:
+
+- Accuracy is not the win. With a shell, these agents already improvise their way into office files (unzip,
+  python, rendering slides to look at a chart) and get the answer. doclens does not make them more right here.
+- The win is effort: about half the tool calls (2.3-2.5x fewer on image questions) and about 40% fewer tokens
+  for the same answers.
+- Wall time goes up by about 3 s per run: the plugin converts at prompt time.
+- Tokens are the opencode total (input + output + reasoning + cache reads/writes); cached tokens are billed lower,
+  so the cost gap is smaller than the token gap.
+- The baseline machine has Python and markitdown installed globally, and tool inputs were not logged, so some
+  baseline runs may have used markitdown on their own. A machine without them would likely make the baseline
+  worse, not better; not measured.
+- Synthetic documents with exact answers. Answers are checked after format normalization (`$12,900` = `12900`,
+  `March 3, 2026` = `2026-03-03`); the original strict checker scored the same runs 341-353/360, all of the
+  difference being correct answers in another format (`evals/regrade.py`, `tests/check_matches.py`).
+
+Reproduce: `sh evals/run_comparison.sh` (resumable), results in `evals/results/comparison/`.
 
 ## License
 

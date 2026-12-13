@@ -1,7 +1,7 @@
-# Trigger eval (M3) - opencode-go/deepseek-v4.1-flash - skill only, no hook
+# Trigger eval - opencode-go/deepseek-v4.1-flash - skill only, no hook
 
 Runs: 15 | converted: 12/15 (80%) | correct: 15/15 | runs that loaded the skill: 12/15
-Decision rule (plan 6.4): conversion rate < 90% -> build the OpenCode nudge hook in M4.
+Decision rule: conversion rate < 90% -> add an OpenCode nudge hook.
 
 | question | converted | correct | tool calls | tools used | s |
 |---|---|---|---|---|---|

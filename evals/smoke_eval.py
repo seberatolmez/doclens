@@ -1,4 +1,4 @@
-"""Smoke eval (M1): does markitdown output beat what an agent improvises today?
+"""Smoke eval: does markitdown output beat what an agent improvises today?
 
 Variants per document:
   naive       - unzip the OOXML and strip tags (what agents typically improvise with zipfile + regex)
@@ -61,8 +61,42 @@ def norm(s):
     return re.sub(r"[^a-z0-9.]", "", s.lower())
 
 
+MONTHS = {m: i for i, m in enumerate(
+    ["january", "february", "march", "april", "may", "june", "july", "august",
+     "september", "october", "november", "december"], 1)}
+
+
+def normalize(text, drop_thousands=True):
+    """Format-only rewrites, applied to answer and reply alike (found as false misses in the with/without comparison):
+    "$12,900" -> "12900", "18.90" -> "18.9", "March 3, 2026" -> "2026-03-03", "1.5×" -> "1.5x",
+    and "folder.7" -> "folder. 7" (agent narration glued to the answer; digits before "." are kept,
+    so decimals stay intact)."""
+    t = re.sub(r"\s+", " ", text.strip().lower()).replace("\u00d7", "x").replace("*", "")
+    t = re.sub(r"([a-z)])\.(?=[^\s.])", r"\1. ", t)
+    t = re.sub(r"\$\s?(?=\d)", "", t)
+    if drop_thousands:
+        t = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", t)
+    t = re.sub(r"(?<![\d.])(\d+)\.(\d*?)0+(?![\d.])", lambda m: m[1] + ("." + m[2] if m[2] else ""), t)
+    month = "|".join(MONTHS)
+    t = re.sub(rf"\b({month}) (\d{{1,2}}),? (\d{{4}})\b",
+               lambda m: f"{m[3]}-{MONTHS[m[1]]:02d}-{int(m[2]):02d}", t)
+    return t
+
+
 def matches(answer, reply):
-    """Whole-token match, so "4" is not found in "14" or "4.7", but "4.7" is found in "$4.7M"."""
+    """Whole-token match, so "4" is not found in "14" or "4.7", but "4.7" is found in "$4.7M".
+    Both sides go through normalize() first. Accepts everything matches_strict accepts."""
+    ans = normalize(answer)
+    a = re.escape(ans).replace(r"\ ", r"\s*")
+    pre = r"(?<![\w.])"
+    post = r"(?!\d|\.\d)" if ans[-1].isdigit() else r"(?![a-z])"
+    # also try with thousands separators kept: "210" in a table of k EUR read back as "EUR210,000"
+    # was accepted by the original strict checker and stays accepted, so this one is a strict superset of it
+    return any(re.search(pre + a + post, normalize(reply, drop)) is not None for drop in (True, False))
+
+
+def matches_strict(answer, reply):
+    """The original strict checker, kept so earlier results can be compared like for like."""
     a = re.escape(re.sub(r"\s+", " ", answer.strip().lower())).replace(r"\ ", r"\s*")
     pre = r"(?<![\w.])"
     post = r"(?!\d|\.\d)" if answer.strip()[-1].isdigit() else r"(?![a-z])"
