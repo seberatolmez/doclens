@@ -1,16 +1,26 @@
 # doclens
 
-**Coding agents can't read your `.docx`. doclens lets them, in Claude Code, Codex and OpenCode.**
+**Coding agents read your `.docx` the hard way: unzip it, dump the XML, hunt for the chart. doclens hands them
+Markdown and the images instead. Same answers, about half the tool calls and 40% fewer tokens.**
+
+A portable agent skill for Claude Code, Codex and OpenCode, with an OpenCode plugin; the numbers below are measured in OpenCode.
 
 > Status: eval-driven. Core script, skill and the OpenCode nudge plugin are in; Claude Code and Codex adapters wait for trigger measurements on machines that have them.
 
+![The same question about a chart in a .pptx, answered with and without doclens](docs/demo.gif)
+
+*Same model (deepseek-v4.1-flash on OpenCode Go), same question about a chart inside a `.pptx`. Without doclens the
+agent unzips the deck and reads raw XML; with doclens it reads the converted Markdown and the extracted image. One
+real run, 2x speed; averages over 1,440 runs are [below](#the-same-agent-with-and-without-doclens-40-docs-120-questions-3-repeats).*
+
 ## The problem
 
-Agents are handed specs in `.docx`, test data in `.xlsx`, decks in `.pptx` and papers in `.pdf`. Today they either
-fail, guess, or improvise a throwaway `zipfile` + regex script, and every chart or diagram inside the document is
-silently lost.
+Agents are handed specs in `.docx`, test data in `.xlsx`, decks in `.pptx` and papers in `.pdf`. An agent with a shell
+usually gets there anyway: it unzips the file, dumps XML or writes a throwaway `python-pptx` script, then goes looking
+for the chart. That works, but it costs extra turns and tokens on every question. Without that improvisation, a plain
+text extraction loses whatever lives inside images (see the smoke results below).
 
-## The plan
+## What it does
 
 One portable [agent skill](https://agentskills.io) built on [markitdown](https://github.com/microsoft/markitdown):
 
@@ -68,7 +78,8 @@ Results go to `evals/results/`.
 | deepseek/deepseek-v4-flash-0731 (text-only) | 10/15 | 13/15 | n/a |
 
 - Text conversion alone is only a small win over what an agent improvises. Speaker notes and sheet names are where naive extraction loses.
-- **Facts inside images: 0/2 for every text-only variant, 2/2 once images are attached.** That's the gap doclens targets.
+- **Facts inside images: 0/2 for every text-only variant, 2/2 once images are attached.** Agents with a shell close this gap themselves by extracting the image, at a cost in
+  tool calls and tokens (see the comparison below).
 - 15 questions is a small sample: the naive score moved by one point between identical runs. The comparison below uses a larger set.
 
 ### Trigger eval (15 questions, OpenCode headless, same model both variants)
