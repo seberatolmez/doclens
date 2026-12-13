@@ -4,6 +4,12 @@
 
 > Status: eval-driven. Core script, skill and the OpenCode nudge plugin are in; Claude Code and Codex adapters wait for trigger measurements on machines that have them.
 
+![The same question about a chart in a .pptx, answered with and without doclens](docs/demo.gif)
+
+*Same model (deepseek-v4.1-flash on OpenCode Go), same question about a chart inside a `.pptx`. Without doclens the
+agent unzips the deck and reads raw XML; with doclens it reads the converted Markdown and the extracted image. One
+real run, 2x speed; averages over 1,440 runs are [below](#the-same-agent-with-and-without-doclens-40-docs-120-questions-3-repeats).*
+
 ## The problem
 
 Agents are handed specs in `.docx`, test data in `.xlsx`, decks in `.pptx` and papers in `.pdf`. Today they either
